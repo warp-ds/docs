@@ -228,10 +228,19 @@ html.dark body {
   min-width: 100%; /* Ensure the table is at least 100% of its container */
 }
 
-/* Wrap tables inside a container to handle horizontal overflow */
+/* Every table is wrapped in this container by markdown.config in config.js.
+   Tables wider than the content column scroll inside it instead of
+   overflowing the page and sliding under the outline sidebar. */
 .vp-doc .table-container {
   overflow-x: auto;
   width: 100%; /* Ensure the container itself takes up the full width */
+  max-width: 100%; /* Never let the container itself grow past the content column */
+  margin: 20px 0; /* Carries the margin the table had before it was wrapped */
+}
+
+/* The wrapper owns the vertical rhythm now, so the table must not add its own */
+.vp-doc .table-container > table {
+  margin: 0;
 }
 .vp-doc kbd {
   display: inline-block;
